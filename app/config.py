@@ -17,18 +17,33 @@ class Settings(BaseSettings):
         description="Shared secret for HMAC signature verification"
     )
 
-    # WhatsApp API Configuration
-    whatsapp_api_url: str = Field(
-        ...,
-        description="URL of the WhatsApp API service"
+    # WhatsApp API Configuration (Old API - keeping for backwards compatibility)
+    whatsapp_api_url: Optional[str] = Field(
+        default=None,
+        description="URL of the WhatsApp API service (deprecated - use Meta API)"
     )
     whatsapp_api_key: Optional[str] = Field(
         default=None,
-        description="API key for WhatsApp service authentication (if required)"
+        description="API key for WhatsApp service (deprecated - use Meta API)"
     )
-    default_recipient: str = Field(
-        ...,
-        description="Default WhatsApp recipient number in E.164 format"
+    
+    # Meta WhatsApp Cloud API Configuration
+    meta_phone_number_id: Optional[str] = Field(
+        default=None,
+        description="Meta WhatsApp Business Phone Number ID"
+    )
+    meta_access_token: Optional[str] = Field(
+        default=None,
+        description="Meta Access Token for WhatsApp Cloud API"
+    )
+    meta_api_version: str = Field(
+        default="v18.0",
+        description="Meta Graph API version"
+    )
+    
+    default_recipient: Optional[str] = Field(
+        default=None,
+        description="Default WhatsApp recipient number (without +, e.g., 1234567890)"
     )
 
     # Application Configuration
